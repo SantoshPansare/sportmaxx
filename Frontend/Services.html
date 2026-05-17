@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - PROcard</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===== BODY ===== */
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+}
+
+/* ===== HEADER ===== */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:10px 30px;
+
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* LOGO */
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* MENU */
+.menu .btn{
+    font-size:22px;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+/* DROPDOWN */
+.dropdown{ position:relative; }
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:40px;
+    background:#fff;
+    min-width:150px;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#333;
+}
+
+.dropdown-content a:hover{
+    background:#4facfe;
+    color:white;
+}
+
+.dropdown-content.show{
+    display:block;
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    width:40%;
+    background:#f1f1f1;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.search-box input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+}
+
+.search-box button{
+    padding:10px;
+    border:none;
+    background:#4facfe;
+    color:white;
+}
+
+/* RIGHT */
+.right{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+/* CART */
+.cart{
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* PROFILE */
+.profile{
+    position:relative;
+    cursor:pointer;
+}
+
+.profile-dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:35px;
+    background:white;
+    border-radius:8px;
+    min-width:150px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.profile-dropdown a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#333;
+}
+
+.profile-dropdown a:hover{
+    background:#4facfe;
+    color:white;
+}
+
+.profile-dropdown.show{
+    display:block;
+}
+
+/* ===== TITLE ===== */
+.page-title{
+    text-align:center;
+    margin:30px 0;
+    font-size:28px;
+}
+
+/* ===== SERVICES ===== */
+.services-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.service-card{
+    background:white;
+    width:260px;
+    margin:15px;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.service-card h2{
+    margin-bottom:10px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#111;
+    color:white;
+    margin-top:50px;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    padding:30px 50px;
+    flex-wrap:wrap;
+}
+
+.footer-content div{
+    margin:10px;
+}
+
+.footer-content a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin:5px 0;
+}
+
+.footer-content a:hover{
+    color:#4facfe;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:15px;
+    border-top:1px solid #333;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .search-box{display:none;}
+    .footer-content{flex-direction:column; text-align:center;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+
+<div class="menu">
+    <div class="dropdown">
+        <button class="btn" onclick="toggleMenu()">☰</button>
+        <div class="dropdown-content" id="menuDropdown">
+            <a href="shop.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Services.html">Services</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">SignUP</a>
+        </div>
+    </div>
+</div>
+
+<h1 class="logo">PRO<span style="color:red;">Card</span></h1>
+
+<div class="search-box">
+    <input type="text" placeholder="Search products...">
+    <button>🔍</button>
+</div>
+
+<div class="right">
+    <div class="cart">🛒</div>
+
+    <div class="profile">
+        <span onclick="toggleProfile()">👤</span>
+        <div class="profile-dropdown" id="profileDropdown">
+            <a href="login.html">Login</a>
+            <a href="#">Orders</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+</div>
+
+</header>
+
+<!-- ===== TITLE ===== -->
+<h2 class="page-title">🏆 Our Services</h2>
+
+<!-- ===== SERVICES ===== -->
+<section class="services-container">
+
+<div class="service-card">
+    <h2>🚚 Fast Delivery</h2>
+    <p>Quick and safe delivery across India.</p>
+</div>
+
+<div class="service-card">
+    <h2>💳 Secure Payment</h2>
+    <p>UPI, Cards & Net Banking supported.</p>
+</div>
+
+<div class="service-card">
+    <h2>🔄 Easy Returns</h2>
+    <p>7 days return policy available.</p>
+</div>
+
+<div class="service-card">
+    <h2>📞 24/7 Support</h2>
+    <p>We are always here to help you.</p>
+</div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+
+<div class="footer-content">
+
+<div>
+    <h2>PRO<span style="color:red;">Card</span></h2>
+</div>
+
+<div>
+    <a href="#">Cricket</a>
+    <a href="#">Football</a>
+    <a href="#">Tennis</a>
+</div>
+
+<div>
+    <a href="#">IPL Jersey</a>
+    <a href="#">Football Jersey</a>
+</div>
+
+<div>
+    <a href="#">Support</a>
+    <a href="#">Help Center</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+    © PROCard | All Rights Reserved
+</div>
+
+</footer>
+
+<!-- ===== JS ===== -->
+<script>
+
+/* MENU */
+function toggleMenu(){
+    document.getElementById("menuDropdown").classList.toggle("show");
+}
+
+/* PROFILE */
+function toggleProfile(){
+    document.getElementById("profileDropdown").classList.toggle("show");
+}
+
+/* LOGOUT */
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    alert("Logged out!");
+}
+
+/* CLOSE OUTSIDE */
+window.onclick=function(e){
+    if(!e.target.closest('.menu')){
+        document.getElementById("menuDropdown").classList.remove("show");
+    }
+    if(!e.target.closest('.profile')){
+        document.getElementById("profileDropdown").classList.remove("show");
+    }
+}
+
+let user = localStorage.getItem("loggedInUser");
+
+if(user){
+    document.getElementById("username").innerText = user;
+    document.getElementById("userDisplay").innerText = "Hello, " + user;
+}else{
+    document.getElementById("username").innerText = "Guest";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #4f5151f8;
+}
+
+/* HEADER */
+header {
+    background: #04caf7df;
+    color: #000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+    position:fixed;
+    top: 0;
+    width: 100%;
+     left: 0;       /* optional but better */
+    z-index: 1000;
+}
+
+/* LOGO */
+header h1 {
+    font-size: 25px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    gap: 15px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* DROPDOWN */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 150px;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-content a:hover {
+    background: #ff004c;
+    color: white;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    gap: 5px;
+}
+
+.search-box input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #000;
+    width: 200px;
+}
+
+.search-box button {
+    background: #1fdb4b;
+}
+
+.search-box button:hover {
+    background: #28a745;
+}
+
+/* NAV */
+nav a {
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ADMIN */
+.admin {
+    position: relative;
+}
+
+.admin-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    padding: 6px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+
+}
+
+.admin-card img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* ADMIN DROPDOWN */
+.admin-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    width: 200px;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.admin-menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+    border-radius: 6px;
+}
+
+.admin-menu a:hover {
+    background: #0d6efd;
+    color: white;
+}
+
+/* SLIDER */
+.slider{
+    position: fixed;
+    top: 90px; /* header height */
+    right: 10px;
+    width: 300px;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+
+
+.slider{
+    margin-top: 80px; /* header height */
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slides{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 50px;
+    transition: 0.5s;
+}
+
+.slides img{
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: 0.5s;
+    margin: 10px;
+    border-radius: 6px;
+}
+
+.slides img:hover{
+    transform: scale(1.1);
+}
+
+/* buttons */
+.prev, .next{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(8, 8, 8, 0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.prev{ left: 10px; }
+.next{ right: 10px; }
+
+.prev:hover, .next:hover{
+    background: black;
+}
+
+/* SECTION */
+.section {
+    padding: 50px 20px;
+    text-align: center;
+    margin: 60px;
+}
+
+/* PRODUCTS GRID */
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    width: 250px;
+    background: rgba(142, 137, 137, 0.468);
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: 0.5s;
+}
+
+.product-card img:hover{
+    transform: scale(1.1);
+}
+
+.product-card h3 {
+    margin: 10px 0;
+}
+
+.product-card p {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    background: #0d6efd;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #084298;
+}
+
+.buy-btn {
+    background: #28a745;
+}
+
+.buy-btn:hover {
+    background: #1e7e34;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: white;
+    padding: 30px 20px;
+    margin-top: 40px;
+}
+
+.add {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.add div a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    margin: 5px 0;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.slider{
+    width:100%;
+    height:300px;
+    overflow:hidden;
+    position:relative;
+}
+
+.slides{
+    display:flex;
+    transition:0.5s;
+}
+
+.slides img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+/* buttons */
+.prev, .next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:black;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* TABLET */
+@media (max-width: 992px) {
+    .search-box input {
+        width: 150px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    .admin {
+        width: 100%;
+    }
+
+    .admin-card {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .product-card {
+        width: 90%;
+    }
+
+    .btn-group {
+        flex-direction: column;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 18px;
+    }
+
+    .product-card {
+        width: 100%;
+    }
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders - PROCard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial;
+            background:#0f172a;
+            color:white;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 30px;
+            background:#020617;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            font-size:22px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .logo span{ color:red; }
+
+        .user-box{
+            position:relative;
+            cursor:pointer;
+        }
+
+        .user-menu{
+            display:none;
+            position:absolute;
+            right:0;
+            top:40px;
+            background:#1e293b;
+            border-radius:8px;
+            width:160px;
+        }
+
+        .user-menu a{
+            display:block;
+            padding:10px;
+            color:white;
+            text-decoration:none;
+        }
+
+        .user-menu a:hover{
+            background:#334155;
+        }
+
+        .section{ padding:20px; }
+
+        .order-card{
+            background:#1e293b;
+            margin-top:20px;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        .items{
+            margin-top:10px;
+            background:#020617;
+            padding:10px;
+            border-radius:8px;
+        }
+
+        .item{
+            display:flex;
+            justify-content:space-between;
+            border-bottom:1px solid #334155;
+            padding:5px 0;
+        }
+
+        .feedback-btn{
+            margin-top:5px;
+            padding:5px 10px;
+            background:#38bdf8;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .cancel-btn{
+            margin-top:10px;
+            padding:6px 10px;
+            background:red;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .feedback-box{
+            margin-top:5px;
+            font-size:13px;
+            color:#cbd5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo" onclick="goHome()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        PRO<span>Card</span>
+    </div>
+
+    <div class="user-box" onclick="toggleMenu()">
+        <i class="fa-solid fa-user"></i>
+        <span id="username">Guest</span>
+
+        <div id="userMenu" class="user-menu">
+            <a href="profile.html">👤 Profile</a>
+            <a href="order.html">📦 Orders</a>
+            <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+    </div>
+
+</header>
+
+<section class="section">
+    <h2>📦 My Orders</h2>
+    <div id="orders-container"></div>
+</section>
+
+<!-- FEEDBACK POPUP -->
+<div id="feedbackBox" style="display:none; position:fixed; top:50%; left:50%;
+transform:translate(-50%,-50%);
+background:white; color:black; padding:20px; border-radius:10px; width:300px;">
+
+    <h3 id="productName"></h3>
+
+    <textarea id="feedbackText" placeholder="Write feedback..." style="width:100%; height:80px;"></textarea>
+
+    <br><br>
+
+    <select id="rating">
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="submitFeedback()">Submit</button>
+    <button onclick="closeFeedback()">Cancel</button>
+</div>
+
+<script>
+
+// USER
+let user = JSON.parse(localStorage.getItem("user"));
+document.getElementById("username").innerText = user ? user.name : "Guest";
+
+// ✅ IMPORTANT (top ला)
+let selectedProduct = "";
+
+// HOME
+function goHome(){
+    window.location.href = "shop.html";
+}
+
+// MENU
+function toggleMenu(){
+    let menu = document.getElementById("userMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+window.onclick = function(e){
+    if(!e.target.closest(".user-box")){
+        document.getElementById("userMenu").style.display = "none";
+    }
+}
+
+// LOGOUT
+function logout(){
+    localStorage.removeItem("user");
+    alert("Logged out!");
+    window.location.href = "login.html";
+}
+
+// LOAD ORDERS
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let container = document.getElementById("orders-container");
+
+if(orders.length === 0){
+    container.innerHTML = "<h2>No Orders Yet</h2>";
+}else{
+    orders.slice().reverse().forEach(order => {
+
+        let div = document.createElement("div");
+        div.classList.add("order-card");
+
+        div.innerHTML = `
+            <p>🆔 ${order.id || "N/A"}</p>
+            <p>📅 ${order.date || "N/A"}</p>
+
+            <div class="items">
+                ${(order.items || []).map(item => {
+
+                    if(!item || !item.name) return "";
+
+                    let safeId = item.name.replace(/[^a-zA-Z0-9]/g, '-');
+
+                    return `
+                        <div class="item">
+                            <span>${item.name} (x${item.quantity || 1})</span>
+                            <span>₹${item.price || 0}</span>
+                        </div>
+
+                        <button class="feedback-btn" data-product="${item.name}">
+                            ⭐ Feedback
+                        </button>
+
+                        <div id="feedback-${safeId}" class="feedback-box"></div>
+                    `;
+                }).join("")}
+            </div>
+
+            <p>Total: ₹${order.total || 0}</p>
+
+            <button class="cancel-btn" onclick="cancelOrder(${order.id})">
+                ❌ Cancel Order
+            </button>
+        `;
+
+        container.appendChild(div);
+
+        // ✅ EVENT LISTENER (IMPORTANT)
+        div.querySelectorAll(".feedback-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                openFeedback(this);
+            });
+        });
+
+    });
+}
+
+// FEEDBACK OPEN
+function openFeedback(btn){
+    selectedProduct = btn.getAttribute("data-product");
+
+    document.getElementById("feedbackBox").style.display = "block";
+    document.getElementById("productName").innerText = selectedProduct;
+}
+
+// CLOSE
+function closeFeedback(){
+    document.getElementById("feedbackBox").style.display = "none";
+    document.getElementById("feedbackText").value = "";
+}
+
+// SUBMIT
+function submitFeedback(){
+
+    let text = document.getElementById("feedbackText").value;
+    let rating = document.getElementById("rating").value;
+
+    if(!text){
+        alert("Write feedback!");
+        return;
+    }
+
+    let feedbacks = JSON.parse(localStorage.getItem("feedback")) || [];
+
+    feedbacks.push({
+        product: selectedProduct,
+        user: user ? user.name : "Guest",
+        text: text,
+        rating: rating
+    });
+
+    localStorage.setItem("feedback", JSON.stringify(feedbacks));
+
+    alert("Feedback submitted!");
+    closeFeedback();
+    location.reload();
+}
+
+// SHOW FEEDBACK
+function loadFeedback(){
+
+    let feedbacks = JSON.parse(localStorage.getItem("feedback")) || [];
+
+    feedbacks.forEach(f => {
+
+        let id = "feedback-" + f.product.replace(/[^a-zA-Z0-9]/g, '-');
+
+        let box = document.getElementById(id);
+
+        if(box){
+            box.innerHTML += `
+                <p><b>${f.user}</b> (${f.rating}⭐)</p>
+                <p>${f.text}</p>
+                <hr>
+            `;
+        }
+    });
+}
+
+// CANCEL ORDER
+function cancelOrder(id){
+
+    if(!confirm("Cancel this order?")) return;
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders = orders.filter(o => o.id !== id);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Order Cancelled!");
+    location.reload();
+}
+
+// LOAD FEEDBACK
+loadFeedback();
+
+</script>
+
+</body>
+</html>

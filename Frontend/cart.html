@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart - PROCard</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <!-- MENU -->
+    <div class="menu">
+        <div class="dropdown">
+            <button class="btn" onclick="toggleDropdown()">☰</button>
+
+            <div class="dropdown-content" id="menuDropdown">
+                <a href="shop.html">🏠 Home</a>
+                <a href="Dashboard.html">📊 Dashboard</a>
+                <a href="order.html">📦 Orders</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="logo">
+        <h1>PRO<span>Card</span></h1>
+    </div>
+
+    <!-- USER -->
+    <div class="admin">
+        <div class="admin-box" onclick="toggleMenu(event)">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+            <span id="username">Guest</span>
+        </div>
+
+        <div id="adminMenu" class="admin-menu">
+            <p id="userDisplay">Hello, Guest</p>
+            <hr>
+            <a href="address.html">📍 Address</a>
+            <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+    </div>
+
+</header>
+
+<!-- CART -->
+<section class="section">
+    <h2>Your Cart Items</h2>
+
+    <div id="cart-items"></div>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <div class="btns">
+        <button class="clear" onclick="clearCart()">Clear Cart</button>
+        <button class="buy" onclick="buyNow()">Buy Now</button>
+    </div>
+</section>
+
+<script>
+
+// CART LOAD
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadCart(){
+    let box = document.getElementById("cart-items");
+    let total = 0;
+
+    box.innerHTML = "";
+
+    if(cart.length === 0){
+        box.innerHTML = "<p>Cart Empty 😢</p>";
+        document.getElementById("total").innerText = 0;
+        return;
+    }
+
+    cart.forEach((item,index)=>{
+        total += item.price * item.qty;
+
+        box.innerHTML += `
+            <div class="product-card">
+                <img src="${item.image || 'https://via.placeholder.com/200'}">
+                <h3>${item.name}</h3>
+                <p>₹${item.price}</p>
+                <p>Qty: ${item.qty}</p>
+                <button class="remove" onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+// REMOVE
+function removeItem(index){
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+// CLEAR
+function clearCart(){
+    if(confirm("Clear cart?")){
+        localStorage.removeItem("cart");
+        cart = [];
+        loadCart();
+    }
+}
+
+// BUY
+function buyNow(){
+    if(cart.length === 0){
+        alert("Cart is empty!");
+        return;
+    }
+    window.location.href = "address.html";
+}
+
+// USER FIX
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(user && user.name){
+    document.getElementById("username").innerText = user.name;
+    document.getElementById("userDisplay").innerText = "Hello, " + user.name;
+}
+
+// MENU USER
+function toggleMenu(e){
+    e.stopPropagation();
+    document.getElementById("adminMenu").classList.toggle("show");
+}
+
+// MENU DROPDOWN
+function toggleDropdown(e){
+    document.getElementById("menuDropdown").classList.toggle("show");
+}
+
+// OUTSIDE CLICK
+window.onclick = function(e){
+    if(!e.target.closest(".admin")){
+        document.getElementById("adminMenu").classList.remove("show");
+    }
+    if(!e.target.closest(".dropdown")){
+        document.getElementById("menuDropdown").classList.remove("show");
+    }
+};
+
+// LOGOUT
+function logout(){
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+// INIT
+loadCart();
+
+</script>
+
+</body>
+</html>

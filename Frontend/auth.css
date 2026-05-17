@@ -1,0 +1,41 @@
+body{
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial;
+}
+
+.auth-container{
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    width: 300px;
+    text-align: center;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    background: #0d3b66;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #145da0;
+}
+
+a{
+    text-decoration: none;
+    color: #0d3b66;
+}

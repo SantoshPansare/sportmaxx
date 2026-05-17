@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - PROcard</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#f4f6f9;
+}
+
+/* ===== HEADER (BLACK) ===== */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:10px 30px;
+
+    background:#000;
+    color:white;
+
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:white;
+}
+
+.menu .btn{
+    font-size:22px;
+    border:none;
+    background:none;
+    color:white;
+    cursor:pointer;
+}
+
+/* DROPDOWN */
+.dropdown{ position:relative; }
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:40px;
+    background:#fff;
+    min-width:150px;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a{
+    display:block;
+    padding:10px;
+    color:#333;
+    text-decoration:none;
+}
+
+.dropdown-content a:hover{
+    background:#4facfe;
+    color:white;
+}
+
+.dropdown-content.show{
+    display:block;
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    width:40%;
+    background:#333;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.search-box input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+    background:#333;
+    color:white;
+}
+
+.search-box button{
+    padding:10px;
+    border:none;
+    background:#4facfe;
+    color:white;
+}
+
+/* RIGHT */
+.right{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.cart{
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* PROFILE */
+.profile{
+    position:relative;
+    cursor:pointer;
+}
+
+.profile-dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:35px;
+    background:white;
+    border-radius:8px;
+    min-width:150px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.profile-dropdown a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:#333;
+}
+
+.profile-dropdown a:hover{
+    background:#4facfe;
+    color:white;
+}
+
+.profile-dropdown.show{
+    display:block;
+}
+
+/* ===== TITLE ===== */
+.page-title{
+    text-align:center;
+    margin:30px 0;
+    font-size:28px;
+}
+
+/* ===== CONTACT ===== */
+.contact-container{
+    width:40%;
+    margin:20px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#4facfe;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#007bff;
+}
+
+#successMsg{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#111;
+    color:white;
+    margin-top:50px;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    padding:30px 50px;
+    flex-wrap:wrap;
+}
+
+.footer-content div{
+    margin:10px;
+}
+
+.footer-content a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin:5px 0;
+}
+
+.footer-content a:hover{
+    color:#4facfe;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:15px;
+    border-top:1px solid #333;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+    .search-box{display:none;}
+    .contact-container{width:90%;}
+    .footer-content{flex-direction:column; text-align:center;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+
+<div class="menu">
+    <div class="dropdown">
+        <button class="btn" onclick="toggleMenu()">☰</button>
+        <div class="dropdown-content" id="menuDropdown">
+            <a href="shop.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Services.html">Services</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">SignUP</a>
+        </div>
+    </div>
+</div>
+
+<h1 class="logo">PRO<span style="color:red;">Card</span></h1>
+
+<div class="search-box">
+    <input type="text" placeholder="Search products...">
+    <button>🔍</button>
+</div>
+
+<div class="right">
+    <div class="cart">🛒</div>
+
+    <div class="profile">
+        <span onclick="toggleProfile()">👤</span>
+        <div class="profile-dropdown" id="profileDropdown">
+            <a href="login.html">Login</a>
+            <a href="#">Orders</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+</div>
+
+</header>
+
+<!-- TITLE -->
+<h2 class="page-title">📞 Contact Us</h2>
+
+<!-- CONTACT FORM -->
+<section class="contact-container">
+
+<h2>Get in Touch</h2>
+
+<form id="contactForm">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="input-group">
+<label>Mobile No</label>
+<input type="tel" id="phone" required>
+</div>
+
+<div class="input-group">
+<label>Message</label>
+<textarea id="message" rows="5" required></textarea>
+</div>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+<p id="successMsg"></p>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+
+<div class="footer-content">
+
+<div>
+    <h2>PRO<span style="color:red;">Card</span></h2>
+</div>
+
+<div>
+    <a href="#">Cricket</a>
+    <a href="#">Football</a>
+    <a href="#">Tennis</a>
+</div>
+
+<div>
+    <a href="#">IPL Jersey</a>
+    <a href="#">Football Jersey</a>
+</div>
+
+<div>
+    <a href="#">Support</a>
+    <a href="#">Help Center</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+    © PROCard | All Rights Reserved
+</div>
+
+</footer>
+
+<!-- ===== JS ===== -->
+<script>
+
+function toggleMenu(){
+    document.getElementById("menuDropdown").classList.toggle("show");
+}
+
+function toggleProfile(){
+    document.getElementById("profileDropdown").classList.toggle("show");
+}
+
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    alert("Logged out!");
+}
+
+window.onclick=function(e){
+    if(!e.target.closest('.menu')){
+        document.getElementById("menuDropdown").classList.remove("show");
+    }
+    if(!e.target.closest('.profile')){
+        document.getElementById("profileDropdown").classList.remove("show");
+    }
+}
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name=document.getElementById("name").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let phone=document.getElementById("phone").value.trim();
+    let message=document.getElementById("message").value.trim();
+    let successMsg=document.getElementById("successMsg");
+
+    successMsg.style.color="red";
+    successMsg.innerText="";
+
+    if(name.length<3){
+        successMsg.innerText="Name must be at least 3 characters";
+        return;
+    }
+
+    let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)){
+        successMsg.innerText="Invalid email";
+        return;
+    }
+
+    let phonePattern=/^[0-9]{10}$/;
+    if(!phone.match(phonePattern)){
+        successMsg.innerText="Phone must be 10 digits";
+        return;
+    }
+
+    if(message.length<10){
+        successMsg.innerText="Message too short";
+        return;
+    }
+
+    let data={name,email,phone,message,date:new Date().toLocaleString()};
+
+    let messages=JSON.parse(localStorage.getItem("messages"))||[];
+    messages.push(data);
+    localStorage.setItem("messages",JSON.stringify(messages));
+
+    successMsg.style.color="green";
+    successMsg.innerText="Message sent successfully!";
+
+    document.getElementById("contactForm").reset();
+});
+
+
+let user = localStorage.getItem("loggedInUser");
+
+if(user){
+    document.getElementById("username").innerText = user;
+    document.getElementById("userDisplay").innerText = "Hello, " + user;
+}else{
+    document.getElementById("username").innerText = "Guest";
+}
+
+</script>
+
+</body>
+</html>

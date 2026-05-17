@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - PROCard</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial;
+            background:#0f172a;
+            color:white;
+        }
+
+        header{
+            background:#020617;
+            padding:15px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo span{
+            color:red;
+        }
+
+        .profile-box{
+            width:400px;
+            margin:60px auto;
+            background:#1e293b;
+            padding:30px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .profile-box img{
+            width:100px;
+            height:100px;
+            border-radius:50%;
+            margin-bottom:15px;
+        }
+
+        .profile-box h2{
+            margin:10px 0;
+        }
+
+        .profile-box p{
+            margin:8px 0;
+            color:#cbd5e1;
+        }
+
+        input{
+            width:90%;
+            padding:8px;
+            margin:6px 0;
+            border:none;
+            border-radius:5px;
+        }
+
+        .btn{
+            margin-top:10px;
+            padding:10px 15px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .edit-btn{
+            background:#22c55e;
+            color:white;
+        }
+
+        .logout-btn{
+            background:red;
+            color:white;
+        }
+
+        .link{
+            color:#38bdf8;
+            cursor:pointer;
+            margin-top:10px;
+            display:block;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="logo">PRO<span>Card</span></h1>
+    <a href="shop.html" style="color:white;">⬅ Back</a>
+</header>
+
+<div class="profile-box">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+    <h2 id="name"></h2>
+    <p id="email"></p>
+
+    <!-- EDIT PROFILE -->
+    <div id="editSection" style="display:none;">
+        <input type="text" id="editName" placeholder="Enter name">
+        <input type="email" id="editEmail" placeholder="Enter email">
+        <button class="btn edit-btn" onclick="saveProfile()">Save</button>
+    </div>
+
+    <button class="btn edit-btn" onclick="editProfile()">Edit Profile</button>
+
+    <!-- PASSWORD SECTION -->
+    <div style="margin-top:20px;">
+        <h3>🔒 Change Password</h3>
+
+        <input type="password" id="oldPass" placeholder="Old Password">
+        <input type="password" id="newPass" placeholder="New Password">
+        <input type="password" id="confirmPass" placeholder="Confirm Password">
+
+        <button class="btn edit-btn" onclick="changePassword()">Change Password</button>
+
+        <span class="link" onclick="forgotPassword()">Forgot Password?</span>
+    </div>
+
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+// ================= LOAD USER =================
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(!user){
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+
+// show user data
+document.getElementById("name").innerText = user.name;
+document.getElementById("email").innerText = user.email;
+
+
+// ================= EDIT PROFILE =================
+function editProfile(){
+    document.getElementById("editSection").style.display = "block";
+
+    document.getElementById("editName").value = user.name;
+    document.getElementById("editEmail").value = user.email;
+}
+
+
+// ================= SAVE PROFILE =================
+function saveProfile(){
+
+    let newName = document.getElementById("editName").value;
+    let newEmail = document.getElementById("editEmail").value;
+
+    if(!newName || !newEmail){
+        alert("Fill all fields!");
+        return;
+    }
+
+    user.name = newName;
+    user.email = newEmail;
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Profile updated!");
+    location.reload();
+}
+
+
+// ================= CHANGE PASSWORD =================
+function changePassword(){
+
+    let oldPass = document.getElementById("oldPass").value;
+    let newPass = document.getElementById("newPass").value;
+    let confirmPass = document.getElementById("confirmPass").value;
+
+    if(!oldPass || !newPass || !confirmPass){
+        alert("Fill all fields!");
+        return;
+    }
+
+    if(oldPass !== user.password){
+        alert("Old password incorrect!");
+        return;
+    }
+
+    if(newPass !== confirmPass){
+        alert("Passwords do not match!");
+        return;
+    }
+
+    user.password = newPass;
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Password changed successfully!");
+
+    document.getElementById("oldPass").value = "";
+    document.getElementById("newPass").value = "";
+    document.getElementById("confirmPass").value = "";
+}
+
+
+// ================= FORGOT PASSWORD =================
+function forgotPassword(){
+
+    let email = prompt("Enter your email:");
+
+    if(!email){
+        return;
+    }
+
+    if(email !== user.email){
+        alert("Email not found!");
+        return;
+    }
+
+    let newPass = prompt("Enter new password:");
+
+    if(!newPass){
+        return;
+    }
+
+    user.password = newPass;
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Password reset successful!");
+}
+
+
+// ================= LOGOUT =================
+function logout(){
+
+    if(confirm("Are you sure you want to logout?")){
+        localStorage.removeItem("user");
+        window.location.href = "login.html";
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Address - PROCard</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right,#1e3c72,#2a5298);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .box{
+            background:white;
+            padding:30px;
+            width:350px;
+            border-radius:10px;
+        }
+
+        input,textarea{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#2a5298;
+            color:white;
+            border:none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Delivery Address</h2>
+
+    <input id="fullname" placeholder="Full Name">
+    <input id="mobile" placeholder="Mobile">
+    <textarea id="address" placeholder="Full Address"></textarea>
+    <input id="city" placeholder="City">
+    <input id="pincode" placeholder="Pincode">
+
+    <button onclick="placeOrder()">Place Order</button>
+    <button onclick="goHome()" style="margin-top:10px; background:gray; cursor: pointer; ">
+    ⬅ Back to Home
+</button>
+</div>
+
+<script>
+
+function placeOrder(){
+
+    let fullname = document.getElementById("fullname").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let city = document.getElementById("city").value.trim();
+    let pincode = document.getElementById("pincode").value.trim();
+
+    if(!fullname || !mobile || !address || !city || !pincode){
+        alert("Fill all fields!");
+        return;
+    }
+
+    // ✅ LOGIN USER (IMPORTANT)
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    // ✅ ADDRESS OBJECT
+    let userAddress = {
+        fullname,
+        mobile,
+        address,
+        city,
+        pincode
+    };
+
+    // ✅ CART
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if(cart.length === 0){
+        alert("Cart empty!");
+        return;
+    }
+
+    // ✅ ORDERS
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    let totalAmount = cart.reduce((sum,item)=> sum + item.price * item.qty,0);
+
+    // 🔥 FINAL ORDER (LOGIN NAME + ADDRESS)
+    let newOrder = {
+        id: Date.now(),
+        user: user.name,   // ✅ LOGIN NAME
+        email: user.email, // optional
+        date: new Date().toLocaleString(),
+        items: cart,
+        address: userAddress, // ✅ DELIVERY ADDRESS
+        total: totalAmount
+    };
+
+    orders.push(newOrder);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    // CLEAR CART
+    localStorage.removeItem("cart");
+
+    alert("Order placed successfully!");
+
+    window.location.href = "order.html";
+}
+
+function goHome(){
+    window.location.href = "shop.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shop - Sport Product Shop</title>
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<header>
+    <div id="menu" class="menu">
+        <div class="dropdown">
+        <button class="btn">☰</button>
+        <div class="dropdown-content">
+            <a href="shop.html">Home</a>
+            <a href="About.html">About</a>
+            <a href="Services.html">Services</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Dashboard.html">Dashboard</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">SignUP</a>
+        </div>
+        </div>
+
+       
+    </div>
+    <h1> PRO<span style="color: red;">Card</span></h1>
+    <span>
+    <input type="search" placeholder="
+    Search..." style="height: 35px; width:290px; border:none;  border-radius: 6px"><button>Search</button>
+    </span>
+    <nav>
+        <a href="cart.html"> 🛒(<samp id="cart-count"></samp>)</a>
+    </nav>
+    
+   <div class="admin">
+
+    <div class="admin-card" onclick="toggleMenu()">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+        <span id="username"></span>
+    </div>
+
+    <div id="adminMenu" class="admin-menu">
+        <p id="userDisplay">Hello, Admin</p>
+        <hr>
+
+        <a href="profile.html">👤 Profile</a>
+        <a href="order.html">📦 Orders</a>
+        <a href="address.html">📍 Address</a>
+
+        <hr>
+        <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+
+</div>
+
+
+</header>
+
+ <div class="slider">
+   <div class="slides" id="slides">
+        <img src="images/patimg.avif">
+        <img src="images/_FMwebp_QL65_.webp">
+        <img src="images/backshow.avif">
+        <img src="images/rohit shirt.webp">
+    </div>
+        <button class="prev" onclick="prevSlide()">❮</button>
+    <button class="next" onclick="nextSlide()">❯</button>
+
+</div>
+
+
+<section class="section">
+    
+
+    <div class="product-container">
+
+        <!-- Football -->
+        <div class="product-card">
+            <img src="images/football.jpg">
+            <h3>Football</h3>
+            <p>₹1200</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Football',1200,'images/football.jpg')">
+                    Add to Cart
+                </button>
+                
+
+                <button class="buy-btn" onclick="buyNow('Football',1200,'images/football.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Cricket Bat -->
+        <div class="product-card">
+            <img src="images/cricet bat.jpg">
+            <h3>Cricket Bat</h3>
+            <p>₹2500</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Cricket Bat',2500,'images/cricet bat.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Cricket Bat',2500,'images/cricet bat.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <!--  -->
+        <div class="product-card">
+            <img src="images/tennis racket.jpg">
+            <h3>Tennis Racket</h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Tennis Racket',1800,'images/tennis racket.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Tennis Racket',1800,'images/tennis racket.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/817+idz7rnL._AC_UL480_FMwebp_QL65_.webp">
+            <h3>Kidsmate Sports Protective Gear Set for Boys & Girls</h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Kidsmate Sports Protective Gear Set for Boys & Girls',1800,'images/817+idz7rnL._AC_UL480_FMwebp_QL65_.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Kidsmate Sports Protective Gear Set for Boys & Girls',1800,'images/817+idz7rnL._AC_UL480_FMwebp_QL65_.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+         <div class="product-card">
+            <img src="images/81OZu5hlo3L._AC_UL480_FMwebp_QL65_.webp">
+            <h3>Symbol Premium Men's Cotton Sports Socks Unisex</h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Symbol Premium Mens Cotton Sports Socks Unisex',1800,'images/81OZu5hlo3L._AC_UL480_FMwebp_QL65_.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Symbol Premium Mens Cotton Sports Socks Unisex',1800,'images/81OZu5hlo3L._AC_UL480_FMwebp_QL65_.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+
+        <div class="product-card">
+            <img src="images/71qRDTYwz+L._AC_UL232_SR232,232_.jpg">
+            <h3>Stag</h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Stag',1800,'images/71qRDTYwz+L._AC_UL232_SR232,232_.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Stag',1800,'images/71qRDTYwz+L._AC_UL232_SR232,232_.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/61rUI3ktxaL._AC_UL480_FMwebp_QL65_.webp">
+            <h3>FitBox Sports Adjustable Hand Grip Strengthener</h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('FitBox Sports Adjustable Hand Grip Strengthener',1800,'images/61rUI3ktxaL._AC_UL480_FMwebp_QL65_.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('FitBox Sports Adjustable Hand Grip Strengthener',1800,'images/61rUI3ktxaL._AC_UL480_FMwebp_QL65_.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/61Dh7baFyIL._AC_UF480,480_SR480,480_.jpg">
+            <h3>Liffo</h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Liffo',1800,'images/61Dh7baFyIL._AC_UF480,480_SR480,480_.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Liffo',1800,'images/61Dh7baFyIL._AC_UF480,480_SR480,480_.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/51E8rOSfZSL._AC_UL330_SR330,330_.jpg">
+            <h3>STRIVE FIT Heavy Duty 31.5 Inch Alloy Steel Baseball Bat. </h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('STRIVE FIT Heavy Duty 31.5 Inch Alloy Steel Baseball Bat. ',1800,'images/51E8rOSfZSL._AC_UL330_SR330,330_.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('STRIVE FIT Heavy Duty 31.5 Inch Alloy Steel Baseball Bat. ',1800,'images/51E8rOSfZSL._AC_UL330_SR330,330_.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/41j3iLus44L._AC_UL330_SR330,330_.jpg">
+            <h3> Killerspin MyT7 </h3>
+            <p>₹1800</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart(' Killerspin MyT7 ',1800,'images/41j3iLus44L._AC_UL330_SR330,330_.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow(' Killerspin MyT7 ',1800,'images/41j3iLus44L._AC_UL330_SR330,330_.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+
+
+
+        <!-- Sports Shoes -->
+        <div class="product-card">
+            <img src="images/sport shoes.jpg">
+            <h3>Sports Shoes</h3>
+            <p>₹3000</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Sports Shoes',3000,'images/sport shoes.jpg')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Sports Shoes',3000,'images/sport shoes.jpg')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+
+         <div class="product-card">
+            <img src="images/rohit indian shirt.webp">
+            <h3>Rohit Indian Jersey </h3>
+            <p>₹250</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Rohit Indian jersey',200,'images/rohit indian shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Rohit Indian jersey',200,'images/rohit indian shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+         <div class="product-card">
+            <img src="images/virat indian shirt.webp">
+            <h3>Virat Indian Jersey </h3>
+            <p>₹250</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Virat Indian Jersey',200,'images/virat indian shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Virat Indian Jersey',200,'images/virat indian shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+         <div class="product-card">
+            <img src="images/dhoni indian shirt.webp">
+            <h3>M.S Dhoni Indian Jersey </h3>
+            <p>₹250</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('M.S Dhoni Indian Jersey',250,'images/dhoni indian shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('M.S Dhoni Indian Jersey',250,'images/dhoni indian shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+         <div class="product-card">
+            <img src="images/hardik shirt.webp">
+            <h3>Hardik Indian Jersey</h3>
+            <p>₹250</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Hardik Indian Jersey',250,'images/hardik shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Hardik Indian Jersey',250,'images/hardik shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/rohit ipl shirt.webp">
+            <h3>Rohit ipl jersey</h3>
+            <p>₹150</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Rohit ipl jersey',150,'images/rohit ipl shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Rohit ipl jersey',150,'images/rohit ipl shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/virat ipl shirt.webp">
+            <h3>Virat ipl jersey</h3>
+            <p>₹150</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Virat ipl jersey',150,'images/virat ipl shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Virat ipl jersey',150,'images/virat ipl shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/dhoni iplshirt.webp">
+            <h3>M.S Dhoni ipl jersey</h3>
+            <p>₹150</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('M.S Dhoni ipl jersey',150,'images/dhoni iplshirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('M.S Dhoni ipl jersey',150,'images/dhoni iplshirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+         <div class="product-card">
+            <img src="images/hardik ipl shirt.webp">
+            <h3>Hardik ipl Jersey</h3>
+            <p>₹150</p>
+            <div class="btn-group">
+                <button onclick="addToCart('Hardik ipl Jersey',150,'images/hardik ipl shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Hardik ipl Jersey',150,'images/hardik ipl shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div> 
+
+        <div class="product-card">
+            <img src="images/rohit shirt.webp">
+            <h3>Rohit Fans Shirt</h3>
+            <p>₹189</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Rohit Shirt',189,'images/rohit shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Rohit Shirt',189,'images/rohit shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/virat shirt.webp">
+            <h3>Virat Fans Shirt</h3>
+            <p>₹189</p>
+
+            <div class="btn-group">
+                <button onclick="addToCart('Virat Fans Shirt',189,'images/virat shirt.webp')">
+                    Add to Cart
+                </button>
+
+                <button class="buy-btn" onclick="buyNow('Virat Fans Shirt',189,'images/virat shirt.webp')">
+                    Buy Now
+                </button>
+            </div>
+        </div>
+
+
+
+
+
+    </div>
+</section>
+
+<footer>
+
+
+<div class="add">
+
+  <h1> PRO<span style="color: red;">Card</span></h1>
+
+    <div class="sport">
+       <a href=""><p>cricket</p></a>
+       <a href=""><p>Football</p></a>
+       <a href=""><p>Tennis</p></a>
+       <a href=""><p>Holiball</p></a>
+       <a href=""><p></p></a>
+       <a href=""><p></p></a>
+       <a href=""><p></p></a>
+    </div>
+
+    <div class="jersey">
+        <a href=""><p>IPL jersey</p></a>
+        <a href=""><p>Football jersey</p></a>
+        <a href=""><p>Tennis jersey</p></a>
+        <a href=""><p>Holiball jersey</p></a>
+        <a href=""><p></p></a>
+    </div>
+
+     <div class="">
+        <a href=""><p>IPL jersey</p></a>
+        <a href=""><p>Football jersey</p></a>
+        <a href=""><p>Tennis jersey</p></a>
+        <a href=""><p>Holiball jersey</p></a>
+        <a href=""><p></p></a>
+    </div>
+
+     <div class="jersey">
+        <a href=""><p>IPL jersey</p></a>
+        <a href=""><p>Football jersey</p></a>
+        <a href=""><p>Tennis jersey</p></a>
+        <a href=""><p>Holiball jersey</p></a>
+        <a href=""><p></p></a>
+    </div>
+    </div>
+
+    <div class="footer">
+    <p>© PRO<samp style="color: red;">Card</samp> | All Rights Reserved</p>
+    </div>
+   
+</footer>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// ================= ADD TO CART =================
+function addToCart(name, price, image) {
+
+    if(!name){
+        alert("Product name missing!");
+        return;
+    }
+
+    let item = cart.find(p => p.name === name);
+
+    if(item){
+        item.qty++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            qty: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCount();
+
+    alert("Added to cart");
+}
+
+
+// ================= BUY NOW (FIXED) =================
+function buyNow(name, price, image){
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+        alert("Please login first!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    // ✅ CHECK ADDRESS
+    let savedAddress = localStorage.getItem(user.email + "_address");
+
+    if(!savedAddress){
+        alert("Please add address first!");
+        window.location.href = "address.html";
+        return;
+    }
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    let newOrder = {
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        items: [{
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        }],
+        address: JSON.parse(savedAddress), // 🔥 ADD ADDRESS
+        total: price
+    };
+
+    orders.push(newOrder);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("Order placed successfully!");
+    window.location.href = "order.html";
+}
+
+
+// ================= CART COUNT =================
+function updateCount(){
+    let total = 0;
+    cart.forEach(i => total += i.qty);
+    document.getElementById("cart-count").innerText = total;
+}
+
+updateCount();
+
+
+// ================= SLIDER =================
+let index = 0;
+let slides = document.getElementById("slides");
+let totalSlides = slides.children.length;
+
+function showSlide(){
+    slides.style.transform = "translateX(-" + (index * 100) + "%)";
+}
+
+function nextSlide(){
+    index++;
+    if(index >= totalSlides){
+        index = 0;
+    }
+    showSlide();
+}
+
+function prevSlide(){
+    index--;
+    if(index < 0){
+        index = totalSlides - 1;
+    }
+    showSlide();
+}
+
+setInterval(nextSlide, 3000);
+
+
+// ================= MENU =================
+function toggleMenu(){
+    let menu = document.getElementById("adminMenu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+
+// ================= USER =================
+let user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+    document.getElementById("username").innerText = user.name;
+}else{
+    document.getElementById("username").innerText = "Guest";
+}
+
+
+// ================= LOGOUT =================
+function logout(){
+
+    let confirmLogout = confirm("Are you sure you want to logout?");
+
+    if(confirmLogout){
+        localStorage.removeItem("user");
+        alert("Logged out successfully");
+        window.location.href = "login.html";
+    }
+}
+
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PROCard Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial;
+            background:#0f172a;
+            color:white;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 30px;
+            background:#020617;
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .logo span{
+            color:red;
+        }
+
+        .nav-right{
+            display:flex;
+            align-items:center;
+            gap:25px;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            margin-right:15px;
+        }
+
+        .nav-links a:hover{
+            color:#38bdf8;
+        }
+
+        .profile{
+            position:relative;
+            cursor:pointer;
+        }
+
+        .profile img{
+            width:40px;
+            border-radius:50%;
+        }
+
+        .dropdown{
+            display:none;
+            position:absolute;
+            right:0;
+            top:50px;
+            background:#1e293b;
+            border-radius:8px;
+            width:160px;
+        }
+
+        .dropdown a{
+            display:block;
+            padding:10px;
+            color:white;
+            text-decoration:none;
+        }
+
+        .dropdown a:hover{
+            background:#334155;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:#1e293b;
+            padding:20px;
+            border-radius:10px;
+            margin-top:20px;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#334155;
+        }
+
+        tr:nth-child(even){
+            background:#1e293b;
+        }
+
+        canvas{
+            background:white;
+            border-radius:10px;
+            padding:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">PRO<span>Card</span></div>
+
+    <div class="nav-right">
+        <div class="nav-links">
+            <a href="shop.html">🏠 Home</a>
+            <a href="order.html">📦 Orders</a>
+        </div>
+
+        <div class="profile" onclick="toggleMenu()">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+            <div class="dropdown" id="menu">
+                <a href="#">👤 Profile</a>
+                <a href="address.html">📍 Address</a>
+                <a href="#" onclick="logout()">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h3>Total Orders</h3>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Sales</h3>
+            <h2>₹<span id="totalSales">0</span></h2>
+        </div>
+    </div>
+
+    <!-- GRAPH -->
+    <div class="card">
+        <h3>Sales Graph</h3>
+        <canvas id="chart"></canvas>
+    </div>
+
+    <!-- USER TABLE -->
+    <div class="card">
+        <h3>User Wise Sales</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Orders</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="table"></tbody>
+        </table>
+    </div>
+
+    <!-- ALL ORDERS -->
+    <div class="card">
+        <h3>All Orders</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="orderList"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+// ✅ DEMO DATA (remove later)
+if(!localStorage.getItem("orders")){
+    localStorage.setItem("orders", JSON.stringify([
+        {user:"Ashok", date:"2026-04-07", total:500},
+        {user:"Rahul", date:"2026-04-06", total:800}
+    ]));
+}
+
+// GET DATA
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+console.log("Orders:", orders);
+
+// TOTAL
+document.getElementById("totalOrders").innerText = orders.length;
+
+let totalSales = orders.reduce((sum,o)=> sum + (o.total || o.price || 0),0);
+document.getElementById("totalSales").innerText = totalSales;
+
+
+// GRAPH
+let labels = [];
+let data = [];
+
+orders.forEach(o=>{
+    labels.push(o.date || o.createdAt || "N/A");
+    data.push(o.total || o.price || 0);
+});
+
+new Chart(document.getElementById("chart"),{
+    type:"line",
+    data:{
+        labels:labels,
+        datasets:[{
+            label:"Sales ₹",
+            data:data,
+            borderColor:"cyan",
+            tension:0.3
+        }]
+    }
+});
+
+
+// USER WISE DATA
+let userData = {};
+
+orders.forEach(o=>{
+    let user = o.user || o.username || "Guest";
+
+    if(!userData[user]){
+        userData[user] = { total: 0, count: 0 };
+    }
+
+    userData[user].total += (o.total || o.price || 0);
+    userData[user].count += 1;
+});
+
+let table = document.getElementById("table");
+let userHTML = "";
+
+for(let u in userData){
+    userHTML += `
+        <tr>
+            <td>${u}</td>
+            <td>${userData[u].count}</td>
+            <td>₹${userData[u].total}</td>
+        </tr>
+    `;
+}
+table.innerHTML = userHTML;
+
+
+// ALL ORDERS LIST
+let orderList = document.getElementById("orderList");
+let orderHTML = "";
+
+orders.forEach(o=>{
+    let user = o.user || o.username || "Guest";
+    let date = o.date || o.createdAt || "N/A";
+    let total = o.total || o.price || 0;
+
+    orderHTML += `
+        <tr>
+            <td>${user}</td>
+            <td>${date}</td>
+            <td>₹${total}</td>
+        </tr>
+    `;
+});
+
+orderList.innerHTML = orderHTML;
+
+
+// MENU
+function toggleMenu(){
+    let menu = document.getElementById("menu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// CLOSE MENU
+window.onclick = function(e){
+    if(!e.target.closest(".profile")){
+        document.getElementById("menu").style.display = "none";
+    }
+}
+
+// LOGOUT
+function logout(){
+    localStorage.removeItem("user");
+    alert("Logout success");
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROcard Login</title>
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 30px;
+    background:white;
+}
+
+.logo{ font-size:24px; font-weight:bold; }
+
+.dropdown{ position:relative; }
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:40px;
+    background:white;
+    min-width:150px;
+    border-radius:8px;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:10px;
+    text-decoration:none;
+    color:black;
+}
+
+.dropdown-content a:hover{
+    background:#4facfe;
+    color:white;
+}
+
+.search-box{
+    display:flex;
+    width:40%;
+}
+
+.search-box input{
+    flex:1;
+    padding:10px;
+}
+
+.search-box button{
+    padding:10px;
+    background:#4facfe;
+    color:white;
+    border:none;
+}
+
+.right{ display:flex; gap:20px; }
+
+.profile{ position:relative; cursor:pointer; }
+
+.profile-dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:35px;
+    background:white;
+    border-radius:8px;
+}
+
+.profile-dropdown a{
+    display:block;
+    padding:10px;
+    color:black;
+    text-decoration:none;
+}
+
+.profile-dropdown a:hover{
+    background:#4facfe;
+    color:white;
+}
+
+/* LOGIN BOX */
+.auth-container{
+    width:350px;
+    background:white;
+    margin:80px auto;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.auth-container input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+}
+
+.password-box{ position:relative; }
+
+.toggle-btn{
+    position:absolute;
+    right:10px;
+    top:35%;
+    cursor:pointer;
+    color:blue;
+}
+
+.auth-container button{
+    width:100%;
+    padding:12px;
+    background:#4facfe;
+    color:white;
+    border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="dropdown">
+    <button onclick="toggleMenu()">☰</button>
+    <div id="menu" class="dropdown-content">
+        <a href="shop.html">Home</a>
+        <a href="Dashboard.html">Dashboard</a>
+    </div>
+</div>
+
+<h1 class="logo">PRO<span style="color:red;">Card</span></h1>
+
+<div class="search-box">
+    <input type="text" placeholder="Search">
+    <button>🔍</button>
+</div>
+
+<div class="right">
+    <div class="profile" onclick="toggleProfile()">
+        👤
+        <div id="profileMenu" class="profile-dropdown">
+            <a href="order.html">Orders</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+</div>
+
+</header>
+
+<!-- LOGIN -->
+<div class="auth-container">
+    <h2>Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Enter Password">
+        <span class="toggle-btn" onclick="togglePassword()">Show</span>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <p>New User? <a href="signup.html">Sign Up</a></p>
+</div>
+
+<script>
+
+// MENU
+function toggleMenu(){
+    let m = document.getElementById("menu");
+    m.style.display = m.style.display === "block" ? "none" : "block";
+}
+
+// PROFILE
+function toggleProfile(){
+    let p = document.getElementById("profileMenu");
+    p.style.display = p.style.display === "block" ? "none" : "block";
+}
+
+// PASSWORD
+function togglePassword(){
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+// LOGIN
+async function login(){
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    if(!email || !password){
+        alert("Fill all fields!");
+        return;
+    }
+
+    try{
+        let res = await fetch("http://127.0.0.1:5000/api/login",{
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify({email,password})
+        });
+
+        let data = await res.json();
+
+        if(res.ok){
+            // ✅ STORE USER
+            localStorage.setItem("user", JSON.stringify(data.user));
+
+            // 🔥 IMPORTANT FIX → username also store
+            localStorage.setItem("username", data.user.name);
+
+            alert("Login success!");
+
+            window.location.href = "dashboard.html";
+        }else{
+            alert(data.message || "Login failed");
+        }
+
+    }catch(err){
+        alert("Server error!");
+    }
+}
+
+// LOGOUT
+function logout(){
+    localStorage.removeItem("user");
+    localStorage.removeItem("username");
+    window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>
